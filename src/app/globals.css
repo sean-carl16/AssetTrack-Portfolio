@@ -24,3 +24,232 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+/* =============================================== */
+/* Global dropdown styling */
+select {
+    /* Remove default dropdown styling. */
+    appearance: none; 
+    field-sizing: fixed;
+
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding-right: 2.5rem;
+    cursor: pointer;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+
+    transition:
+        border-color 150ms ease,
+        background-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+select:enabled:hover {
+    border-color: #94a3b8;
+}
+
+select:focus-visible {
+    border-color: #6366f1;
+}
+
+select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =============================================== */
+/* Global keyboard focus indicator */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 3px;
+}
+
+
+/* =============================================== */
+/* Global button and link transitions */
+button,
+a {
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease,
+        box-shadow 150ms ease,
+        transform 150ms ease;
+}
+
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+/* Accessibility: reduced motion for OS with reduced motion enabled. */
+@media (prefers-reduced-motion: reduce) {
+    button,
+    a,
+    select {
+        transition: none;
+    }
+
+    button:active:not(:disabled) {
+        transform: none;
+    }
+}
+
+
+/* =============================================== */
+/* Customizable dropdown menus */
+@supports (appearance: base-select) {
+    
+    select,
+    select::picker(select) {
+        appearance: base-select;
+    }
+
+    /* Closed dropdown */
+    select {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        white-space: nowrap;
+
+        background-image: none;
+        padding-right: 0.75rem;
+        gap: 1rem;
+    }
+
+    /* Dropdown chevron */
+    select::picker-icon {
+        content: "";
+        width: 6px;
+        height: 6px;
+        flex-shrink: 0;
+
+        border-right: 2px solid #64748b;
+        border-bottom: 2px solid #64748b;
+
+        transform: rotate(45deg);
+        margin: -4px 4px 0 auto;
+    }
+
+    select:open::picker-icon {
+        transform: rotate(225deg);
+        margin: 3px 4px 0 auto;
+    }
+
+    /* Dropdown popup */
+    select::picker(select) {
+        position-area: block-end span-inline-end;
+        inset: auto;
+        margin: 6px 0 0;
+
+        position-try-order: normal;
+        position-try-fallbacks: flip-block;
+
+        padding: 6px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+
+        background: white;
+        box-shadow: 0 10px 25px rgb(15 23 42 / 12%);
+    }
+
+    /* Dropdown options */
+    select option {
+        padding: 10px 12px;
+        border-radius: 6px;
+        background: white;
+        color: #334155;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    /* Hovered option */
+    select option:hover,
+    select option:focus {
+        background: #eef2ff;
+        color: #4338ca;
+    }
+
+    /* Keyboard focus */
+    select option:focus-visible {
+        outline: 2px solid #6366f1;
+        outline-offset: -2px;
+    }
+
+    /* Selected option */
+    select option:checked {
+        background: #e0e7ff;
+        color: #3730a3;
+        font-weight: 600;
+    }
+
+    /* Selected option bullet */
+    select option::checkmark {
+        content: "●";
+        order: 1;
+        margin-left: auto;
+        color: #4f46e5;
+        font-size: 1rem;
+    }
+
+
+    /* Dropdown animations */
+    @media (prefers-reduced-motion: no-preference) {
+
+        select::picker-icon {
+            transition:
+                transform 200ms ease,
+                margin 200ms ease;
+        }
+
+        select option {
+            transition:
+                background-color 150ms ease,
+                color 150ms ease;
+        }
+
+        select::picker(select) {
+            opacity: 0;
+            transform: translateY(-6px);
+
+            transition:
+                opacity 200ms ease,
+                transform 200ms ease,
+                display 200ms,
+                overlay 200ms;
+
+            transition-behavior: allow-discrete;
+        }
+
+        select:open::picker(select) {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @starting-style {
+            select:open::picker(select) {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+        }
+    }
+}
+
